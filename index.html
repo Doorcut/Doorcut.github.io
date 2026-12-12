@@ -32,7 +32,7 @@ button{font:inherit;cursor:pointer}
 </head>
 <body>
 <div class="wrap">
-<header><span class="brand">BarberAtYourDoor</span><button class="link" id="out" hidden>Log out</button></header>
+<header><span class="brand">BarberAtYourDoor</span><span><button class="link" id="lang" style="margin-right:16px"></button><button class="link" id="out" hidden>Log out</button></span></header>
 <div id="cfg" class="msg err" hidden>Paste your firebaseConfig in index.html first.</div>
 
 <section id="auth">
@@ -57,10 +57,10 @@ button{font:inherit;cursor:pointer}
 <label for="svc">Service</label><select id="svc"></select>
 <label for="pl">Where</label><select id="pl"><option value="home">At my home</option><option value="shop">At the shop</option></select>
 <div id="adr"><label for="ad">Address</label><input id="ad" autocomplete="street-address"></div>
-<div class="row"><div><label for="dt">Date</label><input id="dt" type="date" required></div><div><label for="tm">Time</label><input id="tm" type="time" required step="900"></div></div>
+<div class="row"><div><label for="dt">Date</label><input id="dt" type="date" required></div><div><label for="th">Time</label><div class="row" style="gap:10px"><select id="th" required><option value="">Hour</option></select><select id="tmn" required><option value="">Min</option></select></div></div></div>
 <label for="pay">Pay with</label><select id="pay"><option value="cash">Cash</option><option value="bizum">Bizum</option><option value="card">Card</option></select>
 <p id="price" style="font-size:1.3rem;margin:18px 0 0"></p>
-<button class="btn" type="submit">Request booking</button>
+<button class="btn" type="submit" id="bbtn">Request booking</button>
 <p class="msg" id="bmsg" role="status"></p>
 <p id="payinfo" class="small"></p>
 </form>
@@ -75,6 +75,34 @@ button{font:inherit;cursor:pointer}
 </section>
 </div>
 
+<script>
+(function(){
+var ES={"Log in": "Iniciar sesión", "Log out": "Cerrar sesión", "Create account": "Crear cuenta", "Have an account? Log in": "¿Ya tienes cuenta? Inicia sesión", "No account? Create one": "¿No tienes cuenta? Crea una", "Full name": "Nombre completo", "Phone": "Teléfono", "Email": "Correo electrónico", "Password": "Contraseña", "My haircuts": "Mis cortes", "Book": "Reservar", "Service": "Servicio", "Where": "Lugar", "At my home": "En mi casa", "At the shop": "En la barbería", "Address": "Dirección", "Date": "Fecha", "Time": "Hora", "Hour": "Hora", "Min": "Min", "Pay with": "Pagar con", "Cash": "Efectivo", "Bizum": "Bizum", "Card": "Tarjeta", "Request booking": "Solicitar reserva", "My bookings": "Mis reservas", "All bookings": "Todas las reservas", "Head only": "Corte de pelo", "Head + beard": "Corte + barba", "Your next haircut is free!": "¡Tu próximo corte es gratis!", "Booking sent. We will confirm it soon.": "Reserva enviada. La confirmaremos pronto.", "Could not send the booking. Try again.": "No se pudo enviar la reserva. Inténtalo de nuevo.", "Card payment: we will send you the link.": "Pago con tarjeta: te enviaremos el enlace.", "This email already has an account.": "Este correo ya tiene una cuenta.", "Wrong email or password.": "Correo o contraseña incorrectos.", "Password needs 6+ characters.": "La contraseña necesita 6 caracteres o más.", "Invalid email.": "Correo no válido.", "Something went wrong. Try again.": "Algo salió mal. Inténtalo de nuevo.", "No bookings yet.": "Aún no hay reservas.", "pending": "pendiente", "confirmed": "confirmada", "done": "realizada", "cancelled": "cancelada", "cash": "efectivo", "bizum": "bizum", "card": "tarjeta", "free": "gratis", "FREE": "GRATIS", "Admin": "Administración", "Private area. Sign in with the administrator account.": "Área privada. Entra con la cuenta de administrador.", "Sign in": "Entrar", "Sign out": "Cerrar sesión", "Today": "Hoy", "Week": "Semana", "All": "Todo", "Live": "En vivo", "Tomorrow": "Mañana", "Yesterday": "Ayer", "today": "hoy", "yesterday": "ayer", "Revenue, today": "Ingresos, hoy", "Revenue, this week": "Ingresos, esta semana", "Revenue, all time": "Ingresos, total", "Payments": "Pagos", "done only": "solo realizadas", "Bookings": "Reservas", "Avg ticket": "Ticket medio", "paid cuts only": "solo cortes de pago", "Expected": "Previsto", "Pace": "Ritmo", "No confirmed bookings": "Sin reservas confirmadas", "Auto": "Auto", "Night": "Noche", "Day": "Día", "Free": "Gratis", "WhatsApp": "WhatsApp", "Confirm": "Confirmar", "Cancel": "Cancelar", "Mark done": "Marcar como hecha", "Back to confirmed": "Volver a confirmada", "Restore": "Restaurar", "At home": "En casa", "To confirm": "Por confirmar", "Confirmed": "Confirmadas", "Done": "Realizadas", "Cancelled": "Canceladas", "waiting": "en espera", "expected": "previsto", "earned": "ganado", "lost": "perdido", "Nothing waiting for you.": "Nada pendiente.", "No confirmed bookings in this period.": "Sin reservas confirmadas en este periodo.", "Nothing marked done yet.": "Aún no hay reservas realizadas.", "No cancellations.": "Sin cancelaciones.", "Undo": "Deshacer", "Marked as done": "Marcada como realizada", "Booking cancelled": "Reserva cancelada", "Booking confirmed": "Reserva confirmada", "Could not load bookings. Check your connection.": "No se pudieron cargar las reservas. Revisa tu conexión.", "Could not save the change. Try again.": "No se pudo guardar el cambio. Inténtalo de nuevo.", "Clients": "Clientes", "Next cut free!": "¡Próximo corte gratis!", "Satellite map of Spain": "Mapa satélite de España", "New requests wait in To confirm until you confirm or cancel them. Revenue counts only bookings marked Done.": "Las solicitudes nuevas esperan en «Por confirmar» hasta que las confirmes o canceles. Los ingresos cuentan solo las reservas marcadas como realizadas."},NP={"to confirm": "por confirmar", "done": "hechas", "coming up": "próximas", "cancelled": "canceladas", "to go": "por hacer", "cut": "corte", "cuts": "cortes", "booking": "reserva", "bookings": "reservas", "free cut is not counted.": "corte gratis no se cuenta.", "free cuts are not counted.": "cortes gratis no se cuentan."},LANG;try{LANG=localStorage.getItem('lang')}catch(e){}window.LANG=LANG==='en'?'en':'es';
+var P=[[/^(\d+) (.+)$/,function(m){return NP[m[2]]&&m[1]+' '+NP[m[2]]}],
+[/^(\d{2}:\d{2}), (.+)$/,function(m){return m[1]+', '+x(m[2])}],[/^next (.+)$/,function(m){return 'próxima '+x(m[1])}],
+[/^from (\d+) confirmed$/,function(m){return 'de '+m[1]+' confirmadas'}],[/^([+-]?\d+)% vs yesterday$/,function(m){return m[1]+'% vs ayer'}],
+[/^(\d+)\/7 to free cut$/,function(m){return m[1]+'/7 para el corte gratis'}],
+[/^FREE – your (\d+)th haircut$/,function(m){return 'GRATIS – tu corte nº '+m[1]}],
+[/^Haircuts done: (\d+)\. Your (\d+)th haircut is free \((\d+) more to pay\)\.$/,function(m){return 'Cortes realizados: '+m[1]+'. Tu corte nº '+m[2]+' es gratis (te faltan '+m[3]+' de pago).'}],
+[/^Send (\S+) by Bizum to (.+)\.$/,function(m){return 'Envía '+m[1]+' por Bizum al '+m[2]+'.'}],
+[/^Pay (\S+) in cash after your haircut\.$/,function(m){return 'Paga '+m[1]+' en efectivo después del corte.'}],
+[/^Pay (\S+) by card$/,function(m){return 'Pagar '+m[1]+' con tarjeta'}],
+[/^(Head only|Head \+ beard) – at home: (.*)$/,function(m){return x(m[1])+' – a domicilio: '+m[2]}],
+[/^(Head only|Head \+ beard) – at the shop$/,function(m){return x(m[1])+' – en la barbería'}]];
+function x(s){if(ES[s])return ES[s];if(s.indexOf(' · ')>0)return s.split(' · ').map(x).join(' · ');
+for(var i=0;i<P.length;i++){var m=s.match(P[i][0]);if(m){var r=P[i][1](m);if(r)return r}}return s}
+var mo=new MutationObserver(function(){mo.disconnect();tr();arm()});
+function arm(){mo.observe(document.body,{childList:true,subtree:true,characterData:true})}
+function tr(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,L=[];while(n=w.nextNode())L.push(n);
+L.forEach(function(n){var m=n.nodeValue.match(/^(\s*)([\s\S]*?)(\s*)$/);if(!m[2])return;if(n._o===undefined)n._o=m[2];
+n.nodeValue=m[1]+(window.LANG==='es'?x(n._o):n._o)+m[3]});
+document.querySelectorAll('[placeholder],[alt]').forEach(function(e){['placeholder','alt'].forEach(function(a){if(e.hasAttribute(a)){e['_'+a]=e['_'+a]||e.getAttribute(a);e.setAttribute(a,window.LANG==='es'?x(e['_'+a]):e['_'+a])}})})}
+var b=document.getElementById('lang');function lab(){b.textContent=window.LANG==='es'?'English':'Español'}
+b.onclick=function(){window.LANG=window.LANG==='es'?'en':'es';try{localStorage.setItem('lang',window.LANG)}catch(e){}
+document.documentElement.lang=window.LANG;lab();mo.disconnect();if(window.__render)window.__render();tr();arm()};
+document.documentElement.lang=window.LANG;lab();tr();arm();
+})();
+</script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -109,7 +137,10 @@ $("af").onsubmit=async e=>{e.preventDefault();say("amsg","");
 $("out").onclick=()=>signOut(auth);
 
 for(const k in PRICES){const o=mk("option",PRICES[k].name);o.value=k;$("svc").append(o)}
-$("dt").min=new Date().toISOString().slice(0,10);
+$("dt").min=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const HOURS=[9,21],MINS=Array.from({length:60},(_,i)=>i);
+for(let h=HOURS[0];h<=HOURS[1];h++){const o=mk("option",String(h).padStart(2,"0"));o.value=o.textContent;$("th").append(o)}
+MINS.forEach(m=>{const o=mk("option",String(m).padStart(2,"0"));o.value=o.textContent;$("tmn").append(o)});
 const isFree=()=>visits%FREE_EVERY===FREE_EVERY-1;
 function price(){return isFree()?0:PRICES[$("svc").value][$("pl").value]}
 function upd(){$("adr").hidden=$("pl").value!=="home";$("ad").required=$("pl").value==="home";
@@ -121,18 +152,18 @@ function dots(){const d=$("dots");d.replaceChildren();const n=visits%FREE_EVERY;
  for(let i=0;i<FREE_EVERY;i++){const e=mk("i");if(i<n)e.className="on";else if(i===FREE_EVERY-1)e.className="free";d.append(e)}
  $("loyal").textContent=isFree()?"Your next haircut is free!":"Haircuts done: "+visits+". Your "+FREE_EVERY+"th haircut is free ("+(FREE_EVERY-1-n)+" more to pay).";}
 
-$("bf").onsubmit=async e=>{e.preventDefault();say("bmsg","");
+$("bf").onsubmit=async e=>{e.preventDefault();say("bmsg","");const sb=$("bbtn");if(sb.disabled)return;sb.disabled=true;
  const p=price(),pay=p===0?"free":$("pay").value;
  try{
   await addDoc(collection(db,"bookings"),{uid:me.uid,email:me.email,name:$("nameStore").value,phone:$("phoneStore").value,
    service:PRICES[$("svc").value].name,place:$("pl").value,address:$("pl").value==="home"?$("ad").value.trim():"",
-   date:$("dt").value,time:$("tm").value,price:p,payment:pay,free:p===0,status:"pending",createdAt:serverTimestamp()});
-  say("bmsg","Booking sent. We will confirm it soon.","ok");
+   date:$("dt").value,time:$("th").value+":"+$("tmn").value,price:p,payment:pay,free:p===0,status:"pending",createdAt:serverTimestamp()});
+  say("bmsg","Booking sent. We will confirm it soon.","ok");["ad","dt","th","tmn"].forEach(i=>$(i).value="");
   $("payinfo").replaceChildren();
   if(pay==="bizum")$("payinfo").textContent="Send "+eur(p)+" by Bizum to "+BIZUM+".";
   if(pay==="cash")$("payinfo").textContent="Pay "+eur(p)+" in cash after your haircut.";
   if(pay==="card"){if(STRIPE_LINK){const a=mk("a","Pay "+eur(p)+" by card");a.href=STRIPE_LINK;a.target="_blank";a.rel="noopener";$("payinfo").append(a)}else $("payinfo").textContent="Card payment: we will send you the link."}
- }catch(x){say("bmsg","Could not send the booking. Try again.","err")}
+ }catch(x){say("bmsg","Could not send the booking. Try again.","err")}finally{sb.disabled=false}
 };
 const hid=(id,v)=>{const i=document.createElement("input");i.type="hidden";i.id=id;i.value=v;$("bf").append(i)};
 
