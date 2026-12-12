@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>BarberAtYourDoor</title>
+<meta name="claude:search" content="Minimal white booking page for a mobile barber service. Customers log in or create an account, see a loyalty tracker where every seventh haircut is free, and request a booking with service, place, date, time and payment method. Serif headings, thin sans-serif text, black and white.">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#fff;--fg:#111;--mute:#6f6f6f;--line:#e3e3e3;--ok:#1b7a3a;--bad:#b3261e;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
@@ -150,6 +152,7 @@ function bookingCard(b,id,isAdmin){
 
 onAuthStateChanged(auth,async u=>{
  unsubs.forEach(f=>f());unsubs=[];me=u;
+ if(u&&(u.email||"").toLowerCase()===ADMIN_EMAIL){location.replace("admin.html");return}
  $("auth").hidden=!!u;$("app").hidden=!u;$("out").hidden=!u;$("admin").hidden=true;
  if(!u)return;
  const ref=doc(db,"users",u.uid);let s=await getDoc(ref);
