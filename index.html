@@ -139,9 +139,13 @@ $("out").onclick=()=>signOut(auth);
 
 for(const k in PRICES){const o=mk("option",PRICES[k].name);o.value=k;$("svc").append(o)}
 $("dt").min=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-const HOURS=[9,21],MINS=Array.from({length:60},(_,i)=>i);
+const HOURS=[9,23],MINS=Array.from({length:60},(_,i)=>i);
 for(let h=HOURS[0];h<=HOURS[1];h++){const o=mk("option",String(h).padStart(2,"0"));o.value=o.textContent;$("th").append(o)}
-MINS.forEach(m=>{const o=mk("option",String(m).padStart(2,"0"));o.value=o.textContent;$("tmn").append(o)});
+function fillMins(){const s=$("tmn"),v=s.value,max=$("th").value==="23"?30:59;
+ while(s.options.length>1)s.remove(1);
+ MINS.filter(m=>m<=max).forEach(m=>{const o=mk("option",String(m).padStart(2,"0"));o.value=o.textContent;s.append(o)});
+ s.value=v&&+v<=max?v:""}
+$("th").addEventListener("change",fillMins);fillMins();
 const isFree=()=>visits%FREE_EVERY===FREE_EVERY-1;
 function price(){return isFree()?0:PRICES[$("svc").value][$("pl").value]}
 function upd(){$("adr").hidden=$("pl").value!=="home";$("ad").required=$("pl").value==="home";
