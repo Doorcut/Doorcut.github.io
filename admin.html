@@ -551,11 +551,12 @@ document.documentElement.lang=window.LANG;lab();tr();arm();
     data.forEach(function (x) { var k = x.uid || x.name; if (!g[k]) { g[k] = { name: x.name, phone: x.phone, n: 0, d: 0, last: x.date }; L.push(g[k]); }
       var c = g[k]; c.n++; if (x.status === 'done') c.d++; if (x.date > c.last) { c.last = x.date; c.name = x.name; c.phone = x.phone || c.phone; } });
     L.sort(function (a, b) { return b.last - a.last; });
-    return '<section class="panel" style="--c:var(--blue)"><div class="panel-h"><h2><span class="dot"></span>Clients</h2><span class="count">' + L.length + '</span></div>' +
-      '<div class="rows">' + L.map(function (c) {
+    var onC = !!openPanel.clients;
+    return '<section class="panel" style="--c:var(--blue)"><div class="panel-h" role="button" tabindex="0" aria-expanded="' + onC + '" data-panel="clients" style="cursor:pointer;min-height:44px"><h2><span class="dot"></span>Clients</h2><span class="count">' + L.length + '</span><span aria-hidden="true">' + (onC ? '▲' : '▼') + '</span></div>' +
+      (!onC ? '' : '<div class="rows">') + (!onC ? [] : L).map(function (c) {
         return '<div class="row"><div class="row-main" style="cursor:default"><span class="rtxt"><span class="r1">' + esc(c.name) + '<span class="rid">' + esc(c.phone) + '</span></span>' +
           '<span class="r2">' + c.n + (c.n === 1 ? ' booking' : ' bookings') + ' · ' + c.d + ' done · ' + (c.d % 7) + '/7 to free cut' + (c.d % 7 === 6 ? ' · Next cut free!' : '') + '</span></span></div></div>';
-      }).join('') + '</div></section>';
+      }).join('') + (!onC ? '' : '</div>') + '</section>';
   }
 
   /* ---------- archive ---------- */
@@ -564,11 +565,12 @@ document.documentElement.lang=window.LANG;lab();tr();arm();
   function archiveHtml() {
     var old = data.filter(isOld).sort(function (a, b) { return b.date - a.date; });
     var g = {}, L = [];
-    old.forEach(function (x) { var k = x.uid || x.name; if (!g[k]) { g[k] = { name: x.name, rows: [] }; L.push(g[k]); } g[k].rows.push(x); });
+    old.forEach(function (x) { var k = x.uid || x.name; if (!g[k]) { g[k] = { key: 'a:' + k, name: x.name, rows: [] }; L.push(g[k]); } g[k].rows.push(x); });
     return '<button class="btn" type="button" data-arch aria-expanded="' + showArch + '" style="flex:none"><span>Archive</span> <span class="count">' + old.length + '</span></button>' +
       (!showArch ? '' : clientsHtml() + (L.length ? L.map(function (c) {
-        return '<section class="panel"><div class="panel-h"><h2>' + esc(c.name) + '</h2><span class="count">' + c.rows.length + '</span></div><div class="rows">' +
-          c.rows.map(function (x) { return rowHtml(x, false); }).join('') + '</div></section>';
+        var onG = !!openPanel[c.key];
+        return '<section class="panel"><div class="panel-h" role="button" tabindex="0" aria-expanded="' + onG + '" data-panel="' + esc(c.key) + '" style="cursor:pointer;min-height:44px"><h2>' + esc(c.name) + '</h2><span class="count">' + c.rows.length + '</span><span aria-hidden="true">' + (onG ? '▲' : '▼') + '</span></div>' +
+          (!onG ? '' : '<div class="rows">' + c.rows.map(function (x) { return rowHtml(x, false); }).join('') + '</div>') + '</section>';
       }).join('') : '<div class="empty">Nothing archived.</div>'));
   }
 
